@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aayush Regmi — Portfolio
 
-## Getting Started
+Next.js (App Router) · TypeScript · Tailwind CSS v4 · GSAP ScrollTrigger · Framer Motion
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Make it yours
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Name, email, GitHub, LinkedIn | `lib/data.ts` → `siteConfig` |
+| Projects (title, link, stack, hover image) | `lib/data.ts` → `projects` |
+| Experience and education | `lib/data.ts` |
+| Skills (logos, colors) | `components/skills/data.ts` |
+| Where each skill star sits and what connects | `components/skills/constellation.ts` |
+| Your photo | replace `public/profile.svg` (transparent PNG looks best; update `imageSrc` in `components/sections/hero-section.tsx`) |
+| Project hover images | replace `public/projects/*.svg` with screenshots, update `image` in `lib/data.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set each project's `link` to its Vercel URL once deployed.
 
-## Learn More
+## Contact form
 
-To learn more about Next.js, take a look at the following resources:
+The form validates in the browser and again on the server (`lib/contact.ts`), then
+sends mail through [Resend](https://resend.com) from a Server Action
+(`app/actions/contact.ts`). Without keys it still works and shows a friendly
+"not set up yet" message.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a free Resend account and an API key.
+2. Copy `.env.example` to `.env.local` and fill it in.
+3. On Vercel, add the same variables under Project → Settings → Environment Variables.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+With the default sender (`onboarding@resend.dev`), Resend only delivers to the email
+you signed up with, which is exactly what a personal portfolio needs. To send from your
+own domain, verify it in Resend and set `CONTACT_FROM_EMAIL`.
 
-## Deploy on Vercel
+## How it is organised
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/                 layout (theme script, metadata), page, server action
+components/
+  layout/            container, scroll progress, theme toggle
+  motion/            SectionHeading, RevealGroup, ScrubLine (GSAP)
+  sections/          hero, projects, experience, contact, footer
+  contact/           form + copy-email button
+  skills/            skill data, constellation layout, star node
+  ui/                hero, project showcase, skills constellation
+hooks/use-gsap-scope.ts   GSAP setup + guaranteed cleanup
+lib/                 data, validation, gsap registration, utils
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Animation notes
+
+- All GSAP code runs through `useGsapScope`, which wraps `gsap.matchMedia()`. On
+  unmount it calls `revert()`, which kills every tween, timeline and ScrollTrigger
+  created inside. It also skips animation entirely for visitors who prefer reduced motion.
+- Theme: `data-theme` on `<html>`, set by a tiny inline script before first paint (no flash),
+  stored in `localStorage`, falls back to the OS setting.
