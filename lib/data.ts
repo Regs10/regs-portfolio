@@ -1,12 +1,11 @@
 export const siteConfig = {
   name: "Aayush Regmi",
-  role: "Frontend Developer",
+  role: "Developer",
   location: "Kathmandu, Nepal",
   email: "aayushregmi477@gmail.com",
   github: "https://github.com/Regs10",
   linkedin: "https://www.linkedin.com/in/regmi-aayush",
-  description:
-    "Portfolio of Aayush Regmi, a frontend developer from Kathmandu building clean, responsive interfaces with React, Next.js and Tailwind CSS.",
+  description: "Aayush Regmi, a developer from Kathmandu.",
 };
 
 export const navLinks = [

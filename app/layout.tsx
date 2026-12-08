@@ -1,9 +1,9 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { siteConfig } from "@/lib/data";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   keywords: [
     "Aayush Regmi",
-    "frontend developer",
+    "developer",
     "React",
     "Next.js",
     "Tailwind CSS",
